@@ -61,6 +61,7 @@ details p,dialog p,.steps p{color:#59595e;max-width:35em;padding-bottom:24px}
 #contact{background:#111;color:white;text-align:center;padding:100px 5%}
 #contact .pill{background:white;color:#111;margin-top:34px}
 footer{padding:30px 0;font-size:14px}
+a.card{display:block}a.card .name:after{content:"Открыть";font-size:14px;letter-spacing:0;font-weight:500;border-bottom:1px solid currentColor}@media(max-width:1100px) and (min-width:741px),(max-width:365px){a.card .name{display:grid;justify-items:start}}
 dialog{border:none;border-radius:24px;width:min(92%,560px);padding:0;color:inherit}
 dialog::backdrop{background:#0008;backdrop-filter:blur(6px)}
 dialog img{width:100%;display:block;max-height:38vh;object-fit:cover}
@@ -114,7 +115,7 @@ section,#projects{padding:48px 0}
 <section id="projects"><div class="wrap">
 <div class="row"><h2>Избранные проекты</h2><small>Учебные концепции</small></div>
 <div class="cards">
-<button class="card"><span class="art"><img data-image="volt" alt=""><b>VOLT</b></span><span class="name">Магазин электроники</span></button>
+<a class="card" href="https://vladnecorov-ship-it.github.io/OUKEII-studio-/volt.html" aria-label="VOLT — открыть учебный магазин"><span class="art"><img data-image="volt" alt=""><b>VOLT</b></span><span class="name">Магазин электроники</span></a>
 <button class="card"><span class="art"><img data-image="form" alt=""><b>FORM</b></span><span class="name">Барбершоп</span></button>
 <button class="card"><span class="art"><img data-image="apex" alt=""><b>APEX</b></span><span class="name">Детейлинг-центр</span></button>
 </div></div></section>
@@ -157,12 +158,12 @@ const texts=[
 'Как показать результат ухода за кузовом? В APEX на первом плане фотографии до и после обработки. Владелец выбирает класс автомобиля и сравнивает состав и стоимость услуг.'
 ];
 const modal=document.querySelector('dialog');
-document.querySelectorAll('.card').forEach((card,i)=>card.onclick=()=>{
+document.querySelectorAll('.card').forEach((card,i)=>{if(card.matches('a'))return;card.onclick=()=>{
  modal.querySelector('img').src=card.querySelector('img').src;
  modal.querySelector('h2').textContent=card.querySelector('b').textContent;
  modal.querySelector('p').textContent=texts[i];
  modal.showModal();
-});
+}});
 modal.querySelector('button').onclick=()=>modal.close();
 modal.onclick=e=>{if(e.target===modal)modal.close()};
 </script>
